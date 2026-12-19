@@ -915,39 +915,6 @@ function getRoomInteractables() {
     return [...stations, ...props, { ...airlock, radius: 52 }];
 }
 
-canvas.addEventListener("click", e => {
-    if (modalOpen) return;
-    const rect = canvas.getBoundingClientRect();
-    const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
-
-    for (const obj of getRoomInteractables()) {
-        if (Math.hypot(cx - obj.x, cy - obj.y) <= obj.radius + 14) {
-            if (Math.hypot(player.x - obj.x, player.y - obj.y) < 120) {
-                interactWith(obj);
-            } else {
-                const standOffset = (obj.solidRadius || 30) + player.r + 12;
-                const tx = obj.x;
-                const ty = obj.y < 110 ? obj.y + 58 : obj.y + standOffset;
-                if (!isBlocked(tx, ty)) {
-                    player.targetX = tx;
-                    player.targetY = ty;
-                    player.autoInteract = obj;
-                }
-            }
-            return;
-        }
-    }
-
-    const clampedX = Math.max(65, Math.min(canvas.width - 65, cx));
-    const clampedY = Math.max(95, Math.min(canvas.height - 38, cy));
-    if (!isBlocked(clampedX, clampedY)) {
-        player.targetX = clampedX;
-        player.targetY = clampedY;
-        player.autoInteract = null;
-    }
-});
-
 function updatePlayer() {
     if (modalOpen) return;
     let dx = 0, dy = 0;
